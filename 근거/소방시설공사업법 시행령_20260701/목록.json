@@ -1,0 +1,44 @@
+{
+  "law": "소방시설공사업법 시행령",
+  "date": "20260701",
+  "seq": "287253",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287253&lsId=009695&efYd=20260701&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 1] 소방시설업의 업종별 등록기준 및 영업범위(제2조제1항 관련), 방염처리업의 방염처리시설 및 시험기기 기준",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165007069&bylClsCd=110201",
+      "file": "별표1.pdf",
+      "sha": "eef7c37309ac8d79a43a7b76da3305f659f9b95dbbde5093f59954b2494ba07c"
+    },
+    {
+      "title": "[별표 1의2] 성능위주설계를 할 수 있는 자의 자격ㆍ기술인력 및 자격에 따른 설계범위(제2조의3 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165007091&bylClsCd=110201",
+      "file": "별표1의2.pdf",
+      "sha": "90ef3362e1b7d900428d9abf97dc804a1a1472e5f52cad48429c20b9c0122c91"
+    },
+    {
+      "title": "[별표 2] 소방기술자의 배치기준 및 배치기간(제3조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165007097&bylClsCd=110201",
+      "file": "별표2.pdf",
+      "sha": "46bc4d32a728adb94d8a081066322862fc12a9cf008ad2861e1766a808019db0"
+    },
+    {
+      "title": "[별표 3] 소방공사 감리의 종류, 방법 및 대상(제9조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165007107&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "4240216ed4636b991376bf94c2e53a7dd25966300d74b1463c90e5cc15a7d04a"
+    },
+    {
+      "title": "[별표 4] 소방공사 감리원의 배치기준 및 배치기간(제11조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165007115&bylClsCd=110201",
+      "file": "별표4.pdf",
+      "sha": "680c5cf6a618f335c23201c0b0a9cce34d9dbb6528817dfcd13840b1bffc23d2"
+    },
+    {
+      "title": "[별표 5] 과태료의 부과기준(제21조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165007123&bylClsCd=110201",
+      "file": "별표5.pdf",
+      "sha": "415cbce9356153f66b6cb2227b1f3fc778e9121d7207198fcccc737e97a3b0d6"
+    }
+  ]
+}

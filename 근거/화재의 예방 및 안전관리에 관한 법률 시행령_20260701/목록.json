@@ -1,0 +1,62 @@
+{
+  "law": "화재의 예방 및 안전관리에 관한 법률 시행령",
+  "date": "20260701",
+  "seq": "287389",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287389&lsId=014353&efYd=20260701&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 1] 보일러 등의 설비 또는 기구 등의 위치ㆍ구조 및 관리와 화재예방을 위하여 불을 사용할 때 지켜야 하는 사항(제18조제2항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022373&bylClsCd=110201",
+      "file": "별표1.pdf",
+      "sha": "f612ee8d42f65dc780c719a2a4cee05bef16adb364d2b44ab16428d177c32b11"
+    },
+    {
+      "title": "[별표 2] 특수가연물(제19조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022825&bylClsCd=110201",
+      "file": "별표2.pdf",
+      "sha": "4d3a21794832f083ffb4fb6cd01d46c4ae2bb31a1a7472b61a8764029865a55d"
+    },
+    {
+      "title": "[별표 3] 특수가연물의 저장 및 취급 기준(제19조제2항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022833&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "484116abffef88ef45cece80e3adc7e1b2a3e05dd33d481be5dc462d63157834"
+    },
+    {
+      "title": "[별표 4] 소방안전관리자를 선임해야 하는 소방안전관리대상물의 범위와 소방안전관리자의 선임 대상별 자격 및 인원기준(제25조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022841&bylClsCd=110201",
+      "file": "별표4.pdf",
+      "sha": "c8071c940deaa2cc8a50f17ac1a9658d77233f82a15308a352661bfcf63cb6de"
+    },
+    {
+      "title": "[별표 5] 소방안전관리보조자를 선임해야 하는 소방안전관리대상물의 범위와 선임 대상별 자격 및 인원기준(제25조제2항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022853&bylClsCd=110201",
+      "file": "별표5.pdf",
+      "sha": "a27a3b4991e9b58a14f047bd21682b884f2fbeed1387063f5e346d4d20637c84"
+    },
+    {
+      "title": "[별표 6] 소방안전관리자 자격시험에 응시할 수 있는 사람의 자격(제31조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022861&bylClsCd=110201",
+      "file": "별표6.pdf",
+      "sha": "308162014c84469e30288eb618865d0f718dd68b470edf21da73897254bbe3b3"
+    },
+    {
+      "title": "[별표 7] 화재예방안전진단 결과에 따른 안전등급 기준(제44조제3항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022873&bylClsCd=110201",
+      "file": "별표7.pdf",
+      "sha": "2c8f0f7147a6f5a3147c4c881ff510b8d5c515643c514515ebb8f7bfac027562"
+    },
+    {
+      "title": "[별표 8] 화재예방안전진단기관의 시설, 전문인력 등 지정기준(제46조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022879&bylClsCd=110201",
+      "file": "별표8.pdf",
+      "sha": "56bd6980ac06b6478b8377c358fd26d8d9be38905aeed34da4fe578499279dae"
+    },
+    {
+      "title": "[별표 9] 과태료의 부과기준(제51조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=165022887&bylClsCd=110201",
+      "file": "별표9.pdf",
+      "sha": "b0c925eed68bfb9eeac7f5472f2684349b78a5cd4a359fe79d1eea0748e826e9"
+    }
+  ]
+}

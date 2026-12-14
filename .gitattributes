@@ -1,0 +1,3 @@
+# Preserve exact bytes of the source snapshots checked against pins.json.
+/근거/**/*.txt -text
+*.pdf binary

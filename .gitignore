@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/bank-previous.js
+/bank.tmp
+/law-check.html
+/*.log

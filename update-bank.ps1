@@ -30,14 +30,20 @@ if($changed.Count){
   if(!$match.Success){Write-Output $url;Write-Output $dump.Length;Write-Output $dump.Substring(0,[math]::Min(140,$dump.Length));throw '분석 결과가 없어 기존 문제은행을 보존합니다.'}
   $result=ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($match.Groups[1].Value)))
   foreach($item in $result.files){
-   if($item.msg.StartsWith('읽기 실패')){Write-Warning ($item.name+' '+$item.msg)}
+   if($item.msg.StartsWith('읽기 실패')){throw ($item.name+' '+$item.msg)}
    $old[$item.name]=$item
   }
  }finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp}}
 }
 $bank=@{updated=(Get-Date -Format 'yyyy-MM-dd HH:mm');files=@(foreach($f in $files){if(!$old[$f.Name]){throw $f.Name};$old[$f.Name]})}
 $json=ConvertTo-Json -InputObject $bank -Depth 15 -Compress
-Set-Content -LiteralPath bank.js -Value ('loadBank('+$json+');') -Encoding utf8
+$stage=Join-Path $PSScriptRoot 'bank-stage.js'
+Set-Content -LiteralPath $stage -Value ('loadBank('+$json+');') -Encoding utf8
+python -X utf8 enrich.py bank-stage.js
+if($LASTEXITCODE -ne 0){throw '확장 검증 실패. 기존 bank.js 유지'}
+[IO.File]::Replace($stage,(Join-Path $PSScriptRoot 'bank.js'),(Join-Path $PSScriptRoot 'bank-previous.js'))
 Write-Output "갱신 $($changed.Count) / 전체 $($files.Count)"
-$bank.files | Select-Object name,msg
+$built=Get-Content bank.js -Raw -Encoding utf8
+$built=$built.Trim()
+(ConvertFrom-Json $built.Substring(9,$built.Length-11)).files | Select-Object name,msg
 

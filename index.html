@@ -97,6 +97,16 @@ main{margin:24px auto}
  nav{margin:16px 0}
 }
 @media(max-width:540px){.range{padding:14px}#subjects{grid-template-columns:repeat(2,minmax(0,1fr))}#tiers{flex-basis:100%}#subjects button,#tiers button{font-size:14px}#q .case{font-size:15px;padding:10px}}
+#training{padding:10px 0}#training .row{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+#training select{padding:8px;border-radius:9px;background:white;color:#184739;border:1px solid #b4d5c7;max-width:100%}
+#training details{margin:8px 0;font-size:14px}#training td,#training th{text-align:right;padding:6px;border-bottom:1px solid #dae7e1;white-space:nowrap}#training td:first-child{text-align:left;white-space:normal;min-width:110px}
+#mistakes{max-height:330px;overflow:auto}#mistakes details{padding:8px;background:#f2f6f4;border-radius:8px}#mistakes p{white-space:pre-line;line-height:1.65}#training table{width:100%;font-size:13px}#storageWarning{color:#9b331c}
+.reason .schedule,#mistakes .schedule{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.55;margin:10px 0}
+.schedule caption{text-align:left;font-weight:700;color:#234d40;padding-bottom:5px}
+.reason .schedule :is(th,td),#mistakes .schedule :is(th,td){min-width:0;padding:7px 3px;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;border:1px solid #cadfd6;background:#fff;color:#294b41}
+.reason .schedule th,#mistakes .schedule th{background:#eff5f2}
+.reason .schedule .asked,#mistakes .schedule .asked{background:#d4f5df;color:#005537;font-weight:800}
+.originalRow summary{cursor:pointer;font-size:14px;color:#335f50}
 </style>
 <div id="verdict" hidden aria-hidden="true"></div>
 <main><header><h1>▤ &nbsp;소방 법규 복습</h1><small>소방관계법규</small></header>
@@ -117,6 +127,17 @@ main{margin:24px auto}
 </details></section></aside>
 <section id="study" aria-label="문제풀이">
 <nav><div id="modes"><button class="active">섞어서</button> <button>OX</button> <button>빈칸</button> <button>실전 4지</button></div><span id="guide" hidden>원문 속 빈칸을 직접 채워 보세요.</span></nav>
+<section id="training">
+<div class="row">
+<select id="gradeFilter" aria-label="자체 중요도"><option value="">전체 중요도</option><option value="S">S · 최우선</option><option value="A">A · 핵심</option><option value="B">B · 일반</option><option value="C">C · 세부</option></select>
+<select id="reviewFilter" aria-label="학습 목록"><option value="">전체 순환</option><option value="new">미학습</option><option value="miss">오답노트</option><option value="weak">취약·재확인</option><option value="past">기출 연결</option><option value="due">복습 예정일 도래</option></select>
+<small id="studyCount"></small></div>
+<details><summary>누적 학습 현황</summary>
+<div style="overflow:auto"><table><thead><tr><th>과목</th><th>학습</th><th>미학습</th><th>정답률</th><th>오답</th><th>복습</th></tr></thead><tbody id="progressRows"></tbody></table></div>
+<p>등급은 자체 판단입니다. 누적 정답률은 채점 가능한 포인트 기준입니다. 조합 오답의 개별 지문은 취약·재확인에 보관합니다. 오답은 10분 후, 정답은 연속 정답 수에 따라 1~60일 후 복습 대상이 됩니다.</p>
+<details id="notebook"><summary>선택 범위의 오답·재확인 목록</summary><div id="mistakes"></div></details>
+<button id="clearStudy">누적 포인트 기록 초기화</button></details>
+<small hidden id="storageWarning">이 브라우저에 기록을 저장하지 못했습니다.</small></section>
 <article id="practice" hidden>
 <div class="row"><span id="stage"></span><small id="memoryScore"></small></div>
 <div id="sentence" aria-live="polite"></div>
@@ -134,24 +155,24 @@ main{margin:24px auto}
 <details><summary id="summary">자료 목록</summary><div id="list"></div></details>
 <details><summary>기출 분석과 출제 기준</summary>
 <p>과목을 고른 다음 법률·시행령·시행규칙을 선택하세요. ‘전체’는 해당 과목의 세 종류를 함께 출제합니다. 두 학습 탭에 같은 범위를 적용합니다.</p>
-<p>아래 공개 기출을 참고해 변형한 연습 문제입니다. 조문별 규칙을 적용하므로 실제 출제 빈도와 다를 수 있습니다.</p>
+<p>공채 재게시 자료를 참고해 변형한 연습 문제입니다. 조문별 규칙을 적용하므로 실제 출제 빈도와 다를 수 있습니다. 2020~2026년 공채 정답표 재게시본을 대조했습니다. 기출 연결은 실제 문항과 연결한 일부 논점입니다. 전체 선지의 법적 의미는 검토 중입니다.</p>
 <h3>과목별로 구별할 내용</h3>
 <dl id="trends">
-<dt>소방기본법</dt><dd>지원활동과 생활안전활동을 사례로 구분하세요. 운행기록을 저장하는 기관과 분석하는 기관도 각각 확인하세요.<small>2024 공채 3번 · 2025 공채 3번 · 2026 경채 4번</small></dd>
-<dt>화재조사법</dt><dd>방화·실화 혐의로 수사 대상이 된 경우를 따로 읽어 보세요. 감정기관의 주된 기술인력과 보조 기술인력의 기준도 비교하세요.<small>2024 공채 24번 · 2025 공채 6번 · 2026 공채 5~6번</small></dd>
-<dt>소방시설공사업법</dt><dd>현장확인 대상의 면적·층수 요건과 제외 대상을 함께 보세요. 등록 신청에서는 서류 송부와 등록증 발급의 주체가 다릅니다.<small>2024 공채 5~7번 · 2025 공채 7~8번 · 2026 공채 20~21번</small></dd>
-<dt>소방시설법</dt><dd>주택용과 차량용의 설치 대상, 정하는 규정, 관리 주체를 대조하세요. 점검 결과 제출·보고·게시의 기준일도 함께 구별하세요.<small>2024 공채 21~23번 · 2025 공채 16·18번 · 2026 공채 15·18번</small></dd>
-<dt>화재예방법</dt><dd>기본계획과 시행계획을 날짜순으로 배열하세요. 강화지구에서는 지정·지정 요청·조사·교육을 누가 맡고 무엇이 의무인지 구별하세요.<small>2025 공채 9번 · 2026 공채 7~8·11번</small></dd>
-<dt>위험물안전관리법</dt><dd>퇴직·선임·신고를 시간순으로 놓고 각각의 기산점을 찾으세요. 제재는 행위별로 벌금과 과태료를 먼저 나눈 다음 상한을 비교하세요.<small>2025 공채 22번 · 2026 공채 22~25번</small></dd>
+<dt>소방기본법</dt><dd>지원활동과 생활안전활동을 사례로 구분하세요. 운행기록을 저장하는 기관과 분석하는 기관도 각각 확인하세요.<small>2024 공채 3번 · 2025 공채 3번</small></dd>
+<dt>화재조사법</dt><dd>방화·실화 혐의로 수사 대상이 된 경우를 따로 읽어 보세요. 감정기관의 주된 기술인력과 보조 기술인력의 기준도 비교하세요.<small>2024 공채 24번 · 2025 공채 6번</small></dd>
+<dt>소방시설공사업법</dt><dd>현장확인 대상의 면적·층수 요건과 제외 대상을 함께 보세요. 등록 신청에서는 서류 송부와 등록증 발급의 주체가 다릅니다.<small>2024 공채 5~7번 · 2025 공채 7~8번</small></dd>
+<dt>소방시설법</dt><dd>주택용과 차량용의 설치 대상, 정하는 규정, 관리 주체를 대조하세요. 점검 결과 제출·보고·게시의 기준일도 함께 구별하세요.<small>2024 공채 21~23번 · 2025 공채 16·18번</small></dd>
+<dt>화재예방법</dt><dd>기본계획과 시행계획을 날짜순으로 배열하세요. 강화지구에서는 지정·지정 요청·조사·교육을 누가 맡고 무엇이 의무인지 구별하세요.<small>2025 공채 9번</small></dd>
+<dt>위험물안전관리법</dt><dd>퇴직·선임·신고를 시간순으로 놓고 각각의 기산점을 찾으세요. 제재는 행위별로 벌금과 과태료를 먼저 나눈 다음 상한을 비교하세요.<small>2025 공채 22번</small></dd>
 </dl>
-<h3>참고한 공개 기출과 해설</h3>
+<h3>참고한 공개 기출과 해설</h3><p><a href="https://www.bomgichul.com/firefighter/archive">문제지·정답표 재게시 자료실</a> · 2022~2026년 공채 문제지, 2020~2026년 정답표</p>
 <ul>
 <li><a href="https://everygongsi.com/practice/firefighter-law/2024-firefighter-public/">2024년 3번</a> · 지원활동과 생활안전활동 분류</li>
-<li><a href="https://www.bomgichul.com/firefighter/exam/sobangbeop/2025/국가직">2025년 1~3번</a> · 상황실 업무, 인증 기준, 분석 권한자</li>
-<li><a href="https://www.bomgichul.com/firefighter/exam/sobangbeop/2026/국가직">2026년 공채</a> · 3번 설치 기준 조합, 5~6번 화재현장·감정기관, 11번 강화지구, 22번 신고 기한</li>
-<li><a href="https://everygongsi.com/practice/firefighter-law/2026-firefighter-career-general/">2026년 경채</a> · 조건을 적용한 활동 분류와 복수 정답 조합</li>
+<li><a href="https://www.bomgichul.com/firefighter/exam/sobangbeop/2026/국가직">2026년 공채</a> · 소방용수시설 수치 조합</li>
+
+
 <li><a href="https://www.bomgichul.com/firefighter/exam/sobangbeop/2025/국가직">2025년 공채</a> · 화재조사 수치, 계획별 기한, 시설 기준과 점검 대상</li>
 <li><a href="https://www.bomgichul.com/firefighter/exam/sobangbeop/2024/국가직">2024년 공채</a> · 현장확인 대상, 감리, 소방훈련, 감정기관 요건</li>
-</ul><p>기본 근거는 자료 폴더의 파일입니다. 제641호 시행규칙은 <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=104913289">국가법령정보센터 별표 3</a>의 설치기준을 추가합니다. 다른 별표와 부칙은 제외합니다.</p></details>
+</ul><p>자료 폴더의 법령과 국가법령정보센터의 본문 및 일부 별표를 사용합니다. 각 파일의 시행일을 확인하세요. 부칙과 경과조치는 별도 검토 대상입니다.</p></details>
 <footer>자료 변경은 채팅에서 “자료 갱신해줘”라고 요청할 때만 반영됩니다.</footer></main>
 <script src="quiz.js"></script><script src="bank.js"></script></html>

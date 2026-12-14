@@ -1,0 +1,62 @@
+{
+  "law": "위험물안전관리법 시행령",
+  "date": "20260701",
+  "seq": "287381",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287381&lsId=009707&efYd=20260701&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 1] 위험물 및 지정수량(제2조 및 제3조관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025439&bylClsCd=110201",
+      "file": "별표1.pdf",
+      "sha": "e82b5bbf2aeb9b04ab85b61d5054a0cb196023f2d8fb95cf606b0392cb9bed41"
+    },
+    {
+      "title": "[별표 2] 지정수량 이상의 위험물을 저장하기 위한 장소와 그에 따른 저장소의 구분(제4조관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025455&bylClsCd=110201",
+      "file": "별표2.pdf",
+      "sha": "eb03f459d410830635f219061c8b6e38752842d852c24f76ec64874374928da5"
+    },
+    {
+      "title": "[별표 3] 위험물을 제조외의 목적으로 취급하기 위한 장소와 그에 따른 취급소의 구분(제5조관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025463&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "6d7dd7d9db270b8f0c4fb21a93ad7b6ce43ed27b95cc5c8dccfb76d61601ae1c"
+    },
+    {
+      "title": "[별표 4] 탱크안전성능검사의 내용(제8조제2항관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025471&bylClsCd=110201",
+      "file": "별표4.pdf",
+      "sha": "b722e09d17e04520cff2673da9867f6989af959fc50813709b2d3c19fbaa5965"
+    },
+    {
+      "title": "[별표 5] 위험물취급자격자의 자격(제11조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025477&bylClsCd=110201",
+      "file": "별표5.pdf",
+      "sha": "c87356cf0d2d74d4bff651abc43ae4738762fee27454a2303ae373d95b1ff18d"
+    },
+    {
+      "title": "[별표 6] 제조소등의 종류 및 규모에 따라 선임하여야 하는 안전관리자의 자격(제13조관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025483&bylClsCd=110201",
+      "file": "별표6.pdf",
+      "sha": "8e1cfc734e4e6bdfd6e19255a2ad2221ae6b16a63640e8a4f4062675472353d4"
+    },
+    {
+      "title": "[별표 7] 탱크시험자의 기술능력ㆍ시설 및 장비(제14조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025491&bylClsCd=110201",
+      "file": "별표7.pdf",
+      "sha": "9252e378ca93ca7b96e8dba78610d6e6ceab2ae2bd4e80599a027824b0dbeb9f"
+    },
+    {
+      "title": "[별표 8] 자체소방대에 두는 화학소방자동차 및 인원(제18조제3항관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025497&bylClsCd=110201",
+      "file": "별표8.pdf",
+      "sha": "503ca7305f4885459b5cac1a1f69bdc44c05c516ab0590e9df1b94e2c11b86f3"
+    },
+    {
+      "title": "[별표 9] 과태료의 부과기준(제23조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166025503&bylClsCd=110201",
+      "file": "별표9.pdf",
+      "sha": "6001b7691ca6873440a0a9d4b06a330b13b86954017bfdd72b3dd1e3db86aa32"
+    }
+  ]
+}

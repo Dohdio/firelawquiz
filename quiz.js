@@ -104,6 +104,149 @@ function questions(text,info){
 let folder,cache=new Map(),busy=false,deck=[],current,mode=0,total=0,right=0,done=false
 const random=a=>a[Math.floor(Math.random()*a.length)]
 let verdictTimer,scrollFrame,scrollTimer
+// Persistent point records. The previous recall:v1 keys stay independent.
+const progressKey='firelaw:points:v1'
+let records={},storageOK=true,turn=0
+const recent=new Map()
+try{
+ const saved=JSON.parse(localStorage.getItem(progressKey)||'{}')
+ if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error()
+ records=saved
+}catch{storageOK=false}
+function saveProgress(){
+ if(storageOK)try{localStorage.setItem(progressKey,JSON.stringify(records))}catch{storageOK=false}
+ renderProgress()
+}
+function studyMatch(r){
+ if(!r.id)return !$('gradeFilter').value&&!$('reviewFilter').value
+ if($('gradeFilter').value&&r.rank!==$('gradeFilter').value)return false
+ const h=records[r.id]
+ switch($('reviewFilter').value){
+  case 'past':return !!r.papers?.length
+  case 'new':return !h?.tries
+  case 'miss':return h?.misses>0&&h.streak<2
+  case 'weak':return h?.pending||h?.misses>=2&&h.streak<3
+  case 'due':return h?.due<=Date.now()
+  default:return true
+ }
+}
+function renderProgress(){
+ const stats=new Map()
+ let available=0
+ for(const [name,f] of cache){
+  const family=f.info.family
+  if(!stats.has(family))stats.set(family,{n:0,done:0,tries:0,hits:0,miss:0,due:0})
+  const s=stats.get(family),scope=inScope([name,f])
+  for(const r of f.rows){
+   if(scope&&studyMatch(r))available++
+   if(!r.id)continue
+   const h=records[r.id]
+   s.n++
+   if(h?.tries){
+    s.done++;s.tries+=h.tries;s.hits+=h.hits
+    if(h.misses&&h.streak<2)s.miss++
+   }
+   if(h?.due<=Date.now())s.due++
+  }
+ }
+ $('studyCount').textContent=available.toLocaleString('ko-KR')+'개 · 유형 적용 전'
+ $('progressRows').replaceChildren()
+ for(const [name,s] of stats){
+  const row=piece('tr','')
+  for(const v of [name,s.done+'/'+s.n,s.n-s.done,s.tries?Math.round(s.hits/s.tries*100)+'%':'—',s.miss,s.due])row.append(piece('td','',String(v)))
+  $('progressRows').append(row)
+ }
+ $('storageWarning').hidden=storageOK
+ if($('notebook').open)renderNotebook()
+}
+function renderNotebook(){
+ const box=$('mistakes'),notes=[]
+ box.replaceChildren()
+ for(const [name,file] of [...cache].filter(inScope)){
+  for(const r of file.rows){
+   if($('gradeFilter').value&&r.rank!==$('gradeFilter').value)continue
+   const h=records[r.id]
+   if(h?.misses||h?.pending)notes.push({r,h,family:file.info.family})
+  }
+ }
+ notes.sort((a,b)=>Number(b.h.pending)-Number(a.h.pending)||b.h.misses-a.h.misses)
+ for(const {r,h,family} of notes){
+  const note=document.createElement('details')
+  const status=h.pending?'재확인':h.streak>=2?'복습 완료':'오답 '+h.misses+'회'
+  note.append(piece('summary','',status+' · '+family+' '+r.ref))
+  const body=piece('p','')
+  emphasize(body,r.line,r.word)
+  note.append(body)
+  if(r.schedule)note.append(scheduleTable(r.schedule))
+  note.append(piece('p','reasonTip',r.tip||''),piece('small','',h.hits+' / '+h.tries+'회 정답 · 다음 복습 '+new Date(h.due).toLocaleString('ko-KR')))
+  box.append(note)
+ }
+ if(!notes.length)box.textContent='이 범위에 오답 기록이 없습니다.'
+}
+$('notebook').ontoggle=()=>{if($('notebook').open)renderNotebook()}
+function remember(group,ok,individual=null){
+ const ids=new Set()
+ group.forEach((r,i)=>{
+  if(!r.id||ids.has(r.id))return
+  ids.add(r.id)
+  const h=records[r.id]??={tries:0,hits:0,misses:0,streak:0}
+  const result=individual?individual[i]:ok
+  // A wrong combined answer does not identify every mistaken statement.
+  if(!individual&&!ok&&group.length>1){
+   h.pending=true;h.due=Date.now()+600000;return
+  }
+  h.pending=false;h.tries++
+  if(result){h.hits++;h.streak++}else{h.streak=0;h.misses++}
+  const days=[1,3,7,14,30,60][Math.min(5,h.streak-1)]
+  h.due=Date.now()+(result?days*86400000:600000)
+ })
+ saveProgress()
+ if($('reviewFilter').value){activeRows=null;groupCycle=[]}
+}
+function priority(r){
+ const h=records[r.id]
+ const rank=({S:4,A:2.5,B:1.5,C:1})[r.rank]||1
+ const due=h?.due<=Date.now()
+ return rank*(due?4:1)*(1+Math.min(4,h?.misses||0))/(1+(h?.streak||0)*(due ? .25 : 2))
+}
+function courseDeck(rows){
+ return rows.map(r=>({r,key:-Math.log(Math.random()||Number.MIN_VALUE)/priority(r)}))
+  .sort((a,b)=>b.key-a.key).map(x=>x.r)
+}
+function nextStudy(rows,format){
+ const pool=testDeck(rows,format)
+ if(!pool.length)return null
+ const ids=new Set(pool.map(r=>r.id))
+ let queue=deck[format]||[]
+ if($('reviewFilter').value)queue=queue.filter(r=>ids.has(r.id))
+ if(!queue.length)queue=courseDeck(pool)
+ deck[format]=queue
+ // Three guaranteed coverage slots to one adaptive review slot.
+ const eligible=pool.filter(r=>r.line!==previousLine&&turn-(recent.get(r.id)??-100)>Math.min(5,pool.length-1)&&
+  (records[r.id]?.due<=Date.now()||r.rank==='S'&&(!records[r.id]||!records[r.id].streak)))
+ let r
+ if(turn%4===3&&eligible.length)r=courseDeck(eligible).pop()
+ else{
+  for(let i=0;i<queue.length-1&&queue.at(-1).line===previousLine;i++)queue.unshift(queue.pop())
+  r=queue.pop()
+  if(r.line===previousLine&&pool.some(x=>x.line!==previousLine)){
+   const alternate=pool.find(x=>x.line!==previousLine)
+   queue.push(r);r=alternate
+  }
+ }
+ return r
+}
+function trackShown(group){
+ turn++
+ for(const r of group)if(r.id)recent.set(r.id,turn)
+ previousLine=group[0].line
+}
+for(const id of ['gradeFilter','reviewFilter'])$(id).onchange=()=>{resetDeck();renderProgress()}
+$('clearStudy').onclick=()=>{
+ if(!confirm('누적 포인트 기록과 오답·복습 일정을 삭제할까요? 빈칸 셔플 순서는 유지합니다.'))return
+ records={};storageOK=true;saveProgress();resetDeck()
+}
+
 function clearVerdict(){
  clearTimeout(verdictTimer)
  clearTimeout(scrollTimer)
@@ -175,10 +318,35 @@ function answerHeading(ok,solution){
  header.append(piece('b',ok?'yes':'no',ok?'✓ 정답입니다!':'✕ 오답입니다'),piece('strong','yes','정답  '+solution))
  $('result').replaceChildren(header)
 }
+function scheduleTable({title,labels,values,index}){
+ const table=piece('table','schedule')
+ table.createCaption().textContent=title
+ const head=table.createTHead().insertRow()
+ const body=table.createTBody().insertRow()
+ labels.forEach((label,i)=>{
+  const th=piece('th','',label)
+  th.scope='col'
+  head.append(th)
+  const td=body.insertCell()
+  if(i===index){
+   th.append(' ✓')
+   th.className=td.className='asked'
+   td.append(piece('strong','keyTerm',values[i]))
+  }else if(values[i])td.textContent=values[i]
+  else{
+   td.textContent='—'
+   td.setAttribute('aria-label','별표에 별도 처분 없음')
+  }
+ })
+ return table
+}
 function explain(row,wrong='',label='',chosen=false){
  const section=piece('section','reason')
  const title=piece('div','point')
  if(label)title.append(piece('b',wrong?'no':'yes',label+(wrong?'  X':'  O')))
+ if(row.rank)title.append(piece('span','kind','자체 '+row.rank))
+ if(row.papers?.length)title.append(piece('span','kind','공채 논점 '+row.papers.join(' · ')))
+ else if(row.exam)title.append(piece('span','kind',row.exam))
  if(row.kind)title.append(piece('span','kind',row.kind))
  if(chosen)title.append(piece('span','picked','내 선택'))
  if(title.childNodes.length)section.append(title)
@@ -195,7 +363,17 @@ function explain(row,wrong='',label='',chosen=false){
  section.append(piece('div','citation',row.ref?'근거  '+(row.family||'')+' '+row.ref:'원문'))
  const source=piece('div','evidence')
  emphasize(source,row.source||row.line,row.word)
- section.append(source)
+ if(row.schedule){
+  const original=piece('details','originalRow')
+  original.append(piece('summary','','별표 원문 발췌'),source)
+  section.append(scheduleTable(row.schedule),original)
+ }else section.append(source)
+ const file=cache.get(row.name)
+ if(file?.seq){
+  const link=piece('a','citation','국가법령정보센터 · '+row.name.match(/\((\d{8})\)/)?.[1]+' 시행')
+  link.href='https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq='+file.seq
+  link.target='_blank';link.rel='noopener';section.append(link)
+ }
  $('result').append(section)
 }
 
@@ -238,12 +416,12 @@ const replaceAt=(r,value)=>r.line.slice(0,r.pos)+value+r.line.slice(r.pos+r.word
 function groupsFor(rows){
  const groups=new Map()
  for(const r of rows){
-  if(!r.ref)continue
+  if(!r.ref||r.quote||r.kind==='기출 논점 비교')continue
   if(!r.focus&&(!['권한 주체','의무와 재량','위임 형식','수치와 기한','신호 구분'].includes(r.kind)||
     r.line.length>145||/제\d+항|같은 조|같은 항|그 경우|이 경우|다음 각|제\d+호|다만/.test(r.line)))continue
   const key=r.name+'|'+r.kind
   if(!groups.has(key))groups.set(key,[])
-  if(!r.focus&&groups.get(key).some(other=>other.ref===r.ref))continue
+  if(groups.get(key).some(other=>other.line===r.line||r.table&&other.ref===r.ref))continue
   groups.get(key).push(r)
  }
  return [...groups.values()]
@@ -282,7 +460,7 @@ function pickGroup(rows,min,style){
  const all=groupsFor(rows).filter(g=>g.length>=min)
  let groups=all.filter(g=>g[0].focus)
  if(style==='case'){
-  const cases=groups.filter(g=>scenarios[g[0].kind])
+  const cases=groups.filter(g=>scenarios[g[0].kind]&&!$('gradeFilter').value&&!$('reviewFilter').value)
   if(cases.length)groups=cases
  }else if(style==='sum'){
   const numeric=groups.filter(g=>g.filter(r=>/^\d+(?:일|년|개월|주|배|명|층|시간|세대|m|mm|cm)$/.test(r.word)).length>=3)
@@ -315,6 +493,7 @@ function setPrompt(text,lines=[]){
  }
 }
 function answerOptions({group,tag,prompt,lines,options,correct,notes}){
+ trackShown(group)
  current={...group[0],files:[...new Set(group.map(r=>r.name))]}
  $('tag').textContent=tag
  $('src').textContent=shortLaw(current)
@@ -331,8 +510,13 @@ function answerOptions({group,tag,prompt,lines,options,correct,notes}){
    $('score').textContent='정답 '+right+' / '+total+'회'
    answerHeading(ok,circled[correct])
    const list=notes(i)
+   remember(group,ok,tag==='빈칸 조합'||tag==='사례형 빈칸'?list.map(n=>!n.wrong):null)
+   if(!ok&&group.length>1)$('result').append(piece('div','reasonTip','각 지문의 근거를 확인하세요.'))
+   if(!['실전 4지선다','핵심 빈칸'].includes(tag)){
+    options.forEach((v,k)=>$('result').append(piece('div','reasonTip',circled[k]+' '+v+(k===correct?' ✓':' → '+options[correct]))))
+   }
    const shown=new Set()
-   if(list.intro)$('result').append(piece('div','reasonTip',list.intro))
+   if(list.intro){const intro=piece('div','reasonTip',list.intro);intro.style.whiteSpace='pre-line';$('result').append(intro)}
    for(const n of list){
     const row={...n.row}
     if(shown.has(row.tip))row.tip=''
@@ -379,7 +563,7 @@ const scenarios={
 }
 function casePrompt(group){
  const spec=scenarios[group[0].kind]
- if(!spec)return false
+ if(!spec||$('gradeFilter').value||$('reviewFilter').value)return false
  const [a,b,text,x,y]=spec
  const rows=[group[a],group[b]]
  if(rows[0]?.word!==x||rows[1]?.word!==y)return false
@@ -393,6 +577,8 @@ function casePrompt(group){
 
 function multipleBlank(group,sum=false,scenario=false){
  if(scenario&&casePrompt(group))return true
+ group=group.filter(r=>r.blank)
+ if(group.length<2)return false
  const numeric=group.filter(r=>/^\d+(?:일|년|개월|주|배|명|층|시간|세대|m|mm|cm)$/.test(r.word))
  const size=group.length>=3&&(sum||Math.random()<.55)?3:2
  const chosen=mix(sum&&numeric.length>=size?numeric:group).slice(0,size)
@@ -430,12 +616,16 @@ function multipleBlank(group,sum=false,scenario=false){
 function singleBlank(row){
  const values=mix([row.word,...mix(row.wrong).slice(0,3)])
  const correct=values.indexOf(row.word)
- return answerOptions({group:[row],tag:'핵심 빈칸',prompt:shortLaw(row)+'상 빈칸에 들어갈 내용으로 옳은 것은?',
+ return answerOptions({group:[row],tag:'핵심 빈칸',prompt:shortLaw(row)+(row.exactAuthority?' 원문에 명시된 주체 전체를 나타내는 표현은?':'상 빈칸에 들어갈 내용으로 옳은 것은?'),
   lines:[replaceAt(row,'(      )')],options:values,correct,
-  notes:i=>[{row,label:'빈칸',wrong:i===correct?'':values[i]}]})
+  notes:i=>{
+   const list=[{row,label:circled[correct],chosen:i===correct}]
+   list.intro=values.map((v,k)=>k===correct?circled[k]+' '+v+' ✓':circled[k]+' '+v+' → '+row.word).join('\n')
+   return list
+  }})
 }
 function multipleStatements(group,style){
- const chosen=mix(group).slice(0,4)
+ const chosen=mix(group).sort((a,b)=>Number(a.line===previousLine)-Number(b.line===previousLine)).slice(0,4)
  const positive=Math.random()<.5
  const single=style==='single'
  const count=style==='count'
@@ -473,6 +663,7 @@ function seriesQuestion(rows,format){
  if(format!==3)return false
  const styles=['single','select','sum','single','count','case']
  const next=styles[seriesQuestion.index++%styles.length]
+ if(next==='single'&&seriesQuestion.index%6===1)return false
  const group=pickGroup(rows,next==='case'||next==='sum'?2:4,next==='case'||next==='sum'?next:'four')
  if(!group)return false
  if(next==='sum')return multipleBlank(group,true)
@@ -482,31 +673,63 @@ function seriesQuestion(rows,format){
 seriesQuestion.index=0
 
 let activeRows
+// Keep the bank identity and recall key unchanged when supplying a missing condition.
+function scopedPoint(r,name,family){
+ const row={...r,name,family}
+ // A single official may be one of several covered by the collective term.
+ if(r.quote&&/^소방관서장(은|에게)$/.test(r.word)){
+  row.exactAuthority=true
+  row.tip='이 조문은 소방청장, 소방본부장 또는 소방서장을 포괄하는 ‘소방관서장’으로 규정합니다. 특정 기관장만 적은 보기는 원문의 범위를 좁힙니다.'
+ }
+ if(family==='소방기본법'&&r.ref?.startsWith('법률 제16조의3제1항제')&&r.word==='생활안전활동'){
+  const condition='[신고가 접수되었고 화재·재난·재해 등 위급한 상황은 제외함] '
+  row.line=condition+r.line
+  row.pos+=condition.length
+ }
+ return row
+}
 function draw(){
  clearVerdict()
- const rows=activeRows??=[...cache].filter(inScope).flatMap(([name,f])=>f.rows.map(r=>({...r,name,family:f.info?.family||'기타 자료'})))
+ if($('reviewFilter').value==='due'){activeRows=null;renderProgress()}
+ const rows=activeRows??=[...cache].filter(inScope).flatMap(([name,f])=>f.rows.filter(studyMatch).map(r=>scopedPoint(r,name,f.info?.family||'기타 자료')))
  $('answer').replaceChildren();$('result').textContent='';$('next').hidden=!rows.length
  $('score').textContent='정답 '+right+' / '+total+'회'
  if(!rows.length){
-  current=null;$('tag').textContent='자료 확인';$('q').textContent='출제할 문장이 없습니다.';$('src').textContent='아래 자료 목록에서 파일별 상태를 확인하세요.';return
+  current=null;$('tag').textContent='자료 확인';$('q').textContent='출제할 문장이 없습니다.';$('src').textContent='학습 목록이나 중요도 범위를 넓혀 보세요.';return
  }
  done=false; $('answer').className=''
- const format=chooseFormat()
- if(seriesQuestion(rows,format))return
- current=nextPoint(rows,format)
- if(format===3&&current.ref&&examQuestion(rows))return
- if(format===2&&current.blank)return singleBlank(current)
+ let format=chooseFormat()
+ if(!mode&&format===3&&(rows.length<4||!testDeck(rows,2).length))format=1
+ if(format===2&&!testDeck(rows,2).length){
+  if(!mode)format=1
+  else{current=null;$('tag').textContent='빈칸';$('q').textContent='선택 범위에 빈칸 4지 문제가 없습니다. OX로 복습하세요.';$('src').textContent='';$('next').hidden=true;return}
+ }
+ if(rows.length>=4&&seriesQuestion(rows,format))return
+ current=rows[0]?.id?nextStudy(rows,format):nextPoint(rows,format)
+ if(format===3&&current.ref){
+  if(examQuestion(rows))return
+  if(!current.blank){
+   const eligible=rows.filter(r=>r.blank)
+   if(!eligible.length){
+    current=null;$('tag').textContent='실전 4지';$('q').textContent='이 범위에는 서로 다른 보기 4개를 구성할 자료가 부족합니다. OX로 복습하세요.';$('src').textContent='';$('next').hidden=true;return
+   }
+   current=random(eligible)
+  }
+ }
+ if(format!==1&&current.blank)return singleBlank(current)
+ trackShown([current])
  const {line,word,pos,name}=current
- const ox=format===1
+ const ox=format===1||current.ref&&!current.blank
  const alter=w=>line.slice(0,pos)+w+line.slice(pos+word.length)
  const law=current.ref
- $('tag').textContent=law?(ox?'법령상 옳으면 O, 틀리면 X':'빈칸에 들어갈 가장 적절한 표현은?'):ox?'원문과 일치하면 O, 다르면 X':'빈칸에 들어갈 말은?'
+ $('tag').textContent=law?(ox?(current.exactAuthority?'주체의 범위가 원문과 같으면 O, 다르면 X':'법령상 옳으면 O, 틀리면 X'):'빈칸에 들어갈 가장 적절한 표현은?'):ox?'원문과 일치하면 O, 다르면 X':'빈칸에 들어갈 말은?'
  let distractor
  $('src').textContent=current.extra?'국가법령정보센터 · 시행규칙 별표 3':name;$('next').textContent='건너뛰기 →'
  function grade(ok,selected){
   if(done)return
   done=true;total++;if(ok)right++
   $('score').textContent='정답 '+right+' / '+total+'회'
+  remember([current],ok)
   answerHeading(ok,solution)
   explain(current,ox?(solution==='X'?distractor:''):(!ok&&selected?selected.textContent:''))
   for(const el of $('answer').children){
@@ -544,16 +767,19 @@ function draw(){
  }
 }
 function examQuestion(rows){
- const pool=rows.filter(r=>r.name===current.name&&r.ref&&r.line.length<165&&!/다음 각|제\d+항에 따른|다음과 같다\.$|\(가\)|^【시험위원/.test(r.line))
- const seed=pool.includes(current)?current:pool.find(r=>r.line===current.line)||random(pool)
+ const compare=turn%3===0&&!$('family').value
+ const pool=rows.filter(r=>(compare||r.name===current.name)&&r.ref&&!r.quote&&r.line.length<165&&!/다음 각|제\d+항에 따른|다음과 같다\.$|\(가\)|^【시험위원/.test(r.line))
+ const seed=pool.includes(current)?current:null
  if(!seed)return false
  const group=[seed]
  while(group.length<4){
   const candidates=pool.filter(r=>!group.some(g=>r.ref===g.ref||r.line===g.line||r.source===g.source))
   if(!candidates.length)return false
-  const similar=candidates.filter(r=>r.kind===seed.kind)
+  const similar=candidates.filter(r=>r.kind===seed.kind&&(!compare||r.family!==seed.family))
   group.push(random(similar.length?similar:candidates))
  }
+ group.splice(0,4,...mix(group))
+ trackShown(group)
  current={...seed,files:group.map(r=>r.name)}
  const correct=Math.floor(Math.random()*4),positive=Math.random()<.5
  const labels='①②③④',notes=[]
@@ -571,10 +797,11 @@ function examQuestion(rows){
    if(done)return
    done=true;total++;if(i===correct)right++
    $('score').textContent='정답 '+right+' / '+total+'회'
+   remember(group,i===correct)
    answerHeading(i===correct,labels[correct])
    notes.forEach((note,j)=>explain(note.row,note.wrong,labels[j],i===j))
    for(const b of $('answer').children)b.disabled=true
-   $('answer').children[correct].className='green'
+   $('answer').children[correct].dataset.grade='hit';$('answer').children[correct].className='green'
    if(i!==correct)el.className='miss'
    showVerdict(i===correct)
   }
@@ -630,6 +857,7 @@ function updateScope(){
   tiers.append(b)
  }
  $('scope').hidden=$('filter').length<=2
+ renderProgress()
  const selected=files.filter(inScope)
  $('selection').textContent=[families.get($('family').value)||'전체 과목',$('tier').value||'전체 종류','출제 포인트 '+selected.reduce((n,[,f])=>n+f.rows.length,0).toLocaleString('ko-KR')+'개'].join('  ·  ')
 }
@@ -1033,7 +1261,11 @@ function markBlank(reveal){
  if(!reveal&&!clean($('response').value))return
  memory.locked=true
  const ok=clean(word)===clean($('response').value)
- if(!reveal){memory.attempts++;if(ok)memory.hits++}
+ if(!reveal){
+  memory.attempts++;if(ok)memory.hits++
+  const matches=cache.get(memory.card.name).rows.filter(r=>r.id&&r.ref===ref&&clean(r.word)===clean(word))
+  if(matches.length===1)remember(matches,ok)
+ }
  $('memoryScore').textContent='정답 '+memory.hits+' / '+memory.attempts+'회'
  for(const el of $('sentence').querySelectorAll('mark')){
   el.textContent=word
@@ -1051,7 +1283,7 @@ function markBlank(reveal){
 }
 function changeTrack(recall){
  clearVerdict()
- $('standard').hidden=$('modes').hidden=recall
+ $('training').hidden=$('standard').hidden=$('modes').hidden=recall
  $('practice').hidden=$('guide').hidden=!recall
  $('exam').setAttribute('aria-pressed',String(!recall))
  $('recall').setAttribute('aria-pressed',String(recall))

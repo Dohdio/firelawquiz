@@ -1,0 +1,38 @@
+{
+  "law": "소방기본법 시행령",
+  "date": "20260903",
+  "seq": "289137",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=289137&lsId=009696&efYd=20260903&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 2의2] 소방안전교육사시험의 응시자격(제7조의2 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168632065&bylClsCd=110201",
+      "file": "별표2의2.pdf",
+      "sha": "51b28d110f79efd525a9e1100f344972d2d18d482c71224dbc957c8af9dbeb43"
+    },
+    {
+      "title": "[별표 2의3] 소방안전교육사의 배치대상별 배치기준(제7조의11관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168632073&bylClsCd=110201",
+      "file": "별표2의3.pdf",
+      "sha": "dccb1dc09276ba3596e663c0d7b3ffbaf66447366923b7ba2aa5b58b72507ed4"
+    },
+    {
+      "title": "[별표 2의4] 소방활동 종사 사상자의 보상금액 등의 기준(제11조제3항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168632079&bylClsCd=110201",
+      "file": "별표2의4.pdf",
+      "sha": "c8e55225433342359ae4a3a137f169f40dc606483e0e116635666aba1595b2e6"
+    },
+    {
+      "title": "[별표 2의5] 전용구역의 설치 방법(제7조의13제2항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168632085&bylClsCd=110201",
+      "file": "별표2의5.pdf",
+      "sha": "d54ca6b7d8e07566dac6521655dbedc541ad596acf4d405017f2e23891f1d76a"
+    },
+    {
+      "title": "[별표 3] 과태료의 부과기준(제19조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168632091&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "704cd4ce20260659357961a724e20ea369002a5eb266bf674d7be3e54695abde"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "law": "소방기본법 시행규칙",
+  "date": "20260903",
+  "seq": "289509",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=289509&lsId=009693&efYd=20260903&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 1] 소방체험관의 설립 및 운영에 관한 기준(제4조의2제2항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919691&bylClsCd=110201",
+      "file": "별표1.pdf",
+      "sha": "40e92f18e00894d691ad0e7871a5f1557b204ff90202cd11e2a6db4e252ec675"
+    },
+    {
+      "title": "[별표 1의2] 국고보조의 대상이 되는 소방활동장비 및 설비의 종류와 규격 (제5조제1항관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919703&bylClsCd=110201",
+      "file": "별표1의2.pdf",
+      "sha": "a2497662d77b9188934e25ee28c21ad61032f19b3168f822b2240dbe795be5ac"
+    },
+    {
+      "title": "[별표 2] 소방용수표지(제6조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919711&bylClsCd=110201",
+      "file": "별표2.pdf",
+      "sha": "37ebfa58da68396017bb5bcb53baa32d6b3b15504867267dac52f78b821ee94a"
+    },
+    {
+      "title": "[별표 3] 소방용수시설의 설치기준[제6조제2항관련]",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919717&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "a37007af1d2075c9fbea885d79f5ae435c0f9ffb6ae0413c6326088678a69501"
+    },
+    {
+      "title": "[별표 3의2] 소방대원에게 실시할 교육ㆍ훈련의 종류 등(제9조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919723&bylClsCd=110201",
+      "file": "별표3의2.pdf",
+      "sha": "dcf441b4c23e66a4b929d53708b61305b3231c62ccf6e8ca41cd11ec2278cc65"
+    },
+    {
+      "title": "[별표 3의3] 소방안전교육훈련의 시설, 장비, 강사자격 및 교육방법 등의 기준(제9조제2항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919729&bylClsCd=110201",
+      "file": "별표3의3.pdf",
+      "sha": "0218722d2448d44766597982e7eb42033d96e5b47851e9573becbce2b7308620"
+    },
+    {
+      "title": "[별표 3의4] 소방안전교육사 시험 과목별 출제범위(제9조의2 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919739&bylClsCd=110201",
+      "file": "별표3의4.pdf",
+      "sha": "30c4de8ca5bcee570741f8dd2c94847c6af97314bfe780939b31c1ece4f9f735"
+    },
+    {
+      "title": "[별표 4] 소방신호의 방법[제10조제2항관련]",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168919745&bylClsCd=110201",
+      "file": "별표4.pdf",
+      "sha": "5208b68e5bee430ebafecb930eb5a982e02148a2f7911371bf438d68723ff8bd"
+    }
+  ]
+}

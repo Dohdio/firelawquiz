@@ -1,0 +1,14 @@
+{
+  "law": "소방의 화재조사에 관한 법률 시행령",
+  "date": "20221201",
+  "seq": "245533",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=245533&lsId=014287&efYd=20221201&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 ] 과태료의 부과기준(제17조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=121687437&bylClsCd=110201",
+      "file": "별표.pdf",
+      "sha": "e0589d0cba5a0aaffded3c6d0d3c812ce2fbc53aa81a94a26c5bcf7e3a32bdf3"
+    }
+  ]
+}

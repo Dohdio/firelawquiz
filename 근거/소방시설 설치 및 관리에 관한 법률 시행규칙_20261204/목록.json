@@ -1,0 +1,68 @@
+{
+  "law": "소방시설 설치 및 관리에 관한 법률 시행규칙",
+  "date": "20261204",
+  "seq": "292557",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=292557&lsId=009730&efYd=20261204&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 1] 성능위주설계 평가단 및 중앙소방심의위원회의 검토ㆍ평가 구분 및 통보 시기(제5조제5항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361915&bylClsCd=110201",
+      "file": "별표1.pdf",
+      "sha": "56187e882ec30fbaad3fdc01258d849c07eb0adb32bff04443dfa9f9e07e7342"
+    },
+    {
+      "title": "[별표 2] 차량용 소화기의 설치 또는 비치 기준(제14조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361921&bylClsCd=110201",
+      "file": "별표2.pdf",
+      "sha": "460f7a616a0fc0f5f5c7e77a1ce6e7a05c42463879b527ffb2fc62209779f8c9"
+    },
+    {
+      "title": "[별표 3] 소방시설등 자체점검의 구분 및 대상, 점검자의 자격, 점검 장비, 점검 방법 및 횟수 등 자체점검 시 준수해야할 사항(제20조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361927&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "45da6cac62f15870c6b7d645dd005f7c9c6647b504635eb66b364b79aa74dd18"
+    },
+    {
+      "title": "[별표 4] 소방시설등의 자체점검 시 점검인력의 배치기준(제20조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361941&bylClsCd=110201",
+      "file": "별표4.pdf",
+      "sha": "3f37003d1dcf942d2ffd3d74e7b5546201b87e0edad199c6e876870505f14529"
+    },
+    {
+      "title": "[별표 5] 소방시설등 자체점검기록표(제25조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361953&bylClsCd=110201",
+      "file": "별표5.pdf",
+      "sha": "b847e32c1ad00b6d5f1ec250442192549dbd4446f4d0eaed4d607b9e5716aec4"
+    },
+    {
+      "title": "[별표 6] 소방시설관리사시험 과목의 세부 항목(제28조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361959&bylClsCd=110201",
+      "file": "별표6.pdf",
+      "sha": "0092a343eb46f9fc1ff909cbe4498005cbea6c6f884e8292f14e6aef0dcb65b9"
+    },
+    {
+      "title": "[별표 7] 소방시설관리업자의 점검능력 평가의 세부 기준(제38조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361969&bylClsCd=110201",
+      "file": "별표7.pdf",
+      "sha": "98acbd49bc2186028050bc6f7b79011d61b3e552a56513fad1163df6e216cbbf"
+    },
+    {
+      "title": "[별표 8] 행정처분 기준(제39조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361981&bylClsCd=110201",
+      "file": "별표8.pdf",
+      "sha": "fecbe05bd2337a6a29eb61c3878fbd7773020903bc609386ba803ffd10503064"
+    },
+    {
+      "title": "[별표 9] 과징금의 부과기준(제40조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172361993&bylClsCd=110201",
+      "file": "별표9.pdf",
+      "sha": "63e642b7841eb4f0ecca0bfc96bdfe487fd4ff998a52a61983e9b32d099748d5"
+    },
+    {
+      "title": "[별표 10] 수수료(제41조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=172362001&bylClsCd=110201",
+      "file": "별표10.pdf",
+      "sha": "cc9a06e128eac8db187a829cef7de8e62053e2611eb8b18c553ba32a09c5aa68"
+    }
+  ]
+}

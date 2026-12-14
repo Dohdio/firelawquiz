@@ -1,0 +1,86 @@
+{
+  "law": "소방시설공사업법 시행규칙",
+  "date": "20261020",
+  "seq": "291417",
+  "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=291417&lsId=009731&efYd=20261020&ancYnChk=0",
+  "tables": [
+    {
+      "title": "[별표 1] 소방시설업에 대한 행정처분기준(제9조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170703937&bylClsCd=110201",
+      "file": "별표1.pdf",
+      "sha": "a9fd389cb469cd4993e47ad991e77ed2d966f4c63010b2ab072df9a457043ebb"
+    },
+    {
+      "title": "[별표 2의2] 과징금의 부과기준(제10조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704917&bylClsCd=110201",
+      "file": "별표2의2.pdf",
+      "sha": "20832188e17c677987ba9d445af7c2e8a750c3cd63f9d1f731eaa848a47dc506"
+    },
+    {
+      "title": "[별표 3] 일반 공사감리기간(제16조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704923&bylClsCd=110201",
+      "file": "별표3.pdf",
+      "sha": "bdef3a996aea7a1a1fdf165b1119360cd1ee934befc5a1baa53c69c19e7966ba"
+    },
+    {
+      "title": "[별표 3의2] 방염처리능력 평가의 방법(제19조의3제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704929&bylClsCd=110201",
+      "file": "별표3의2.pdf",
+      "sha": "629829599a633db9c1944144ebf25a5ea685bb749cc6c2beb65d36685a0b3c1d"
+    },
+    {
+      "title": "[별표 4] 시공능력 평가의 방법(제23조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704941&bylClsCd=110201",
+      "file": "별표4.pdf",
+      "sha": "1f949e6ba71ac73431f5b9121b63619b4e018e7d8a2e555820d61087805e6609"
+    },
+    {
+      "title": "[별표 4의2] 소방기술과 관련된 자격ㆍ학력 및 경력의 인정 범위(제24조제1항 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704955&bylClsCd=110201",
+      "file": "별표4의2.pdf",
+      "sha": "e14c04a1d9cf4a397c5f16050ff2f50d93b28efce5b74a063dcfcb2eb6a20f22"
+    },
+    {
+      "title": "[별표 4의3] 설계업자의 사업수행능력 평가기준(제23조의2제1항제1호 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704987&bylClsCd=110201",
+      "file": "별표4의3.pdf",
+      "sha": "fdc98ad00a97ed8cc6fa408ba2ecf59a4369d13c2ca4988527c75ca1b82b7ed4"
+    },
+    {
+      "title": "[별표 4의4] 감리업자의 사업수행능력 평가기준(제23조의2제1항제2호 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170704993&bylClsCd=110201",
+      "file": "별표4의4.pdf",
+      "sha": "8d40639e5fe482dd9e2e806064ebced6163565e5cdfcd04bd937ef8bffc1e460"
+    },
+    {
+      "title": "[별표 4의5] 설계업자의 기술능력 평가기준(제23조의3제1항제1호 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170705001&bylClsCd=110201",
+      "file": "별표4의5.pdf",
+      "sha": "1f7dbc6a9c9406541baa5454b0a1d29c3185dc64d4e4e58929baf323aa6b83ee"
+    },
+    {
+      "title": "[별표 4의6] 감리업자의 기술능력 평가기준(제23조의3제1항제2호 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170705007&bylClsCd=110201",
+      "file": "별표4의6.pdf",
+      "sha": "d26c647b120b7ab5309503c0e437e70e2866d519e68ad46b9abdee5dbbbb5524"
+    },
+    {
+      "title": "[별표 5] 소방기술자의 자격의 정지 및 취소에 관한 기준(제25조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170705015&bylClsCd=110201",
+      "file": "별표5.pdf",
+      "sha": "06f562f76254b39f3175bdb12bcbe8fe48d6a9924b7ca6cf14c25e1dd3671a32"
+    },
+    {
+      "title": "[별표 6] 소방기술자 실무교육에 필요한 기술인력 및 시설장비(제29조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170705021&bylClsCd=110201",
+      "file": "별표6.pdf",
+      "sha": "a966ab95c2c988d5a3d043453e9a011feba516a645eeba582985ebcaf18fe370"
+    },
+    {
+      "title": "[별표 7] 수수료 및 교육비(제37조 관련)",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=170705029&bylClsCd=110201",
+      "file": "별표7.pdf",
+      "sha": "90396249ed26b255acf3dfb0ab1197e47408cad73fe4c9b903fe320e9d03bfa4"
+    }
+  ]
+}
