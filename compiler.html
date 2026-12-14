@@ -1,0 +1,24 @@
+﻿<script src="vendor/index.js"></script><script src="vendor/cfb.min.js"></script>
+<script src="vendor/pdf.min.js"></script><script src="vendor/pdf.worker.min.js"></script>
+<script src="priority.js"></script><script src="quiz.js"></script><script src="build-scan.js"></script>
+<script>
+(async()=>{
+ const docs=/*INPUT*/
+ folder={async *entries(){
+  for(const d of docs){
+   const data=Uint8Array.from(atob(d.bytes),c=>c.charCodeAt(0))
+   yield [d.name,{kind:'file',getFile:async()=>({name:d.name,size:data.length,arrayBuffer:async()=>data.buffer})}]
+  }
+ }}
+ await scan(true)
+ const files=docs.map(({name,hash})=>{
+  const {rows,msg}=cache.get(name)
+  return {name,hash,rows,msg,passages:rows.passages}
+ })
+ const data=new TextEncoder().encode(JSON.stringify({files}))
+ let binary=''
+ for(let i=0;i<data.length;i+=16384)binary+=String.fromCharCode(...data.subarray(i,i+16384))
+ document.body.textContent='BANKDATA:'+btoa(binary)+':END'
+})().catch(e=>document.body.textContent=e.stack)
+</script>
+
