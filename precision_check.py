@@ -1,5 +1,6 @@
 ﻿"""Offline risk screening. Run with python -X utf8 precision_check.py. No bank writes."""
 import hashlib,json,re,collections,unicodedata
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from enrich import parse,read,report
 def norm(t):
@@ -42,7 +43,15 @@ def check():
   name=file['name'];law=name.split('(')[0];root=Path('근거')/(law+'_'+name.split('(')[-1][:8])
   meta=json.loads(read(root/'목록.json'))
   assert meta['seq']==file['seq'] and meta['law']==law
-  assert hashlib.sha256((Path('자료')/name).read_bytes()).hexdigest().upper()==file['hash'][:64]
+  data=(Path('자료')/name).read_bytes()
+  # Git may check out the original CRLF HWPML as LF.
+  variants=[data]
+  if b'\r' not in data:variants.append(data.replace(b'\n',b'\r\n'))
+  if not any(hashlib.sha256(b).hexdigest().upper()==file['hash'][:64] for b in variants):
+   raise ValueError('원본 해시 불일치: '+name)
+  hwp='\n'.join(''.join(p.itertext()).strip() for p in ET.fromstring(data).findall('.//BODY//P'))
+  clauses={ref:s for ref,_,s,_,_ in parse(hwp)}
+  body=' '.join(re.sub('<[^>]*>','',re.split(r'(?m)^부\s*칙',hwp)[0]).split())
   raw=read(root/'본문.txt');index={ref:(s,src) for ref,_,s,src,_ in parse(raw)}
   corpus=norm(re.sub('<[^>]*>','',re.split(r'(?m)^부\s*칙',raw)[0]))
   statements={unit(r['line']) for r in file['rows']}
@@ -61,6 +70,10 @@ def check():
     if matched:counts['표 행 대조']+=1
    else:
     base=ref.split(' ',1)[1]
+    if base not in clauses or clauses[base] not in s:issues.append('HWP 조문 불일치')
+    if any(v not in body for v in s.splitlines()):issues.append('HWP 근거 불일치')
+    if l.startswith('【') and any(v.removeprefix('• ') not in s for v in l.partition('】 ')[2].splitlines()):
+     issues.append('인용 지문 불일치')
     if base not in index or norm(index[base][0]) not in norm(s):issues.append('인용 조문')
     for v in s.splitlines():
      if norm(v) not in corpus:issues.append('원문 이탈');break
